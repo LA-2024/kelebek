@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get well soon</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EDF3EF}
+a{color:#1F3A32}a:hover{color:#0F241E}
+button{font:inherit}
+button:focus-visible{outline:3px solid #C4593B;outline-offset:2px}
+</style>
+</helmet>
+<div lang="{{lang}}" dir="{{dir}}" style="min-height: 100vh; box-sizing: border-box; background: #EDF3EF; color: #1F3A32; font-family: 'Nunito', 'Tajawal', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 24px 20px 64px">
+
+<header style="width: 100%; max-width: 1080px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C4593B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"></path></svg>
+<span style="font-family: 'Baloo Bhaijaan 2', 'Nunito', sans-serif; font-weight: 600; font-size: 1.125rem; color: #1F3A32">{{t.brand}}</span>
+</div>
+<div role="group" aria-label="{{t.langLabel}}" style="display: flex; align-items: center; gap: 6px; padding: 4px; background: #FFFFFF; border: 1px solid #CFDDD4; border-radius: 999px">
+<sc-for list="{{langs}}" as="item" hint-placeholder-count="3">
+<sc-if value="{{item.selected}}" hint-placeholder-val="{{ false }}">
+<button type="button" lang="{{item.code}}" aria-pressed="true" onClick="{{item.pick}}" style="min-height: 44px; min-width: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #1F3A32; color: #FFFFFF; font-weight: 700; font-size: 0.95rem; cursor: pointer">{{item.label}}</button>
+</sc-if>
+<sc-if value="{{item.notSelected}}" hint-placeholder-val="{{ true }}">
+<button type="button" lang="{{item.code}}" aria-pressed="false" onClick="{{item.pick}}" style="min-height: 44px; min-width: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #1F3A32; font-weight: 600; font-size: 0.95rem; cursor: pointer">{{item.label}}</button>
+</sc-if>
+</sc-for>
+</div>
+</header>
+
+<main style="width: 100%; max-width: 780px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; margin-top: 56px">
+
+<div style="width: 168px; height: 168px; border-radius: 999px; background: #FBE6DC; display: flex; align-items: center; justify-content: center">
+<svg width="104" height="104" viewBox="0 0 104 104" fill="none" stroke="#1F3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="74" cy="26" r="9" stroke="#C4593B"></circle>
+<path d="M74 9v4M74 39v4M57 26h4M87 26h4M62 14l3 3M83 35l3 3M86 14l-3 3M65 35l-3 3" stroke="#C4593B"></path>
+<path d="M34 72h36l-4 22H38z"></path>
+<path d="M52 72V50"></path>
+<path d="M52 58c-14 0-20-8-20-18 12 0 20 6 20 18z"></path>
+<path d="M52 52c0-12 7-18 18-18 0 10-6 18-18 18z"></path>
+</svg>
+</div>
+
+<p style="margin: 0; padding: 8px 18px; border-radius: 999px; background: #DCE9E1; color: #1F3A32; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em">{{t.eyebrow}}</p>
+
+<h1 style="margin: 0; font-family: 'Baloo Bhaijaan 2', 'Nunito', sans-serif; font-weight: 700; font-size: 3.75rem; line-height: 1.15; color: #1F3A32">{{t.title}} <span style="color: {{accent}}">{{recipient}}</span></h1>
+
+<p style="margin: 0; max-width: 60ch; font-size: 1.25rem; line-height: 1.75; color: #3E574D">{{t.body}}</p>
+
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 12px">
+<div style="background: #FFFFFF; border: 1px solid #D6E3DB; border-radius: 20px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+<h2 style="margin: 0; font-family: 'Baloo Bhaijaan 2', 'Nunito', sans-serif; font-weight: 600; font-size: 1.3rem; color: #1F3A32">{{t.w1}}</h2>
+<p style="margin: 0; font-size: 1rem; line-height: 1.6; color: #3E574D">{{t.w1d}}</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D6E3DB; border-radius: 20px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"></path><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"></path><path d="M8 3c-1 1 1 2 0 4M12 3c-1 1 1 2 0 4"></path></svg>
+<h2 style="margin: 0; font-family: 'Baloo Bhaijaan 2', 'Nunito', sans-serif; font-weight: 600; font-size: 1.3rem; color: #1F3A32">{{t.w2}}</h2>
+<p style="margin: 0; font-size: 1rem; line-height: 1.6; color: #3E574D">{{t.w2d}}</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D6E3DB; border-radius: 20px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<h2 style="margin: 0; font-family: 'Baloo Bhaijaan 2', 'Nunito', sans-serif; font-weight: 600; font-size: 1.3rem; color: #1F3A32">{{t.w3}}</h2>
+<p style="margin: 0; font-size: 1rem; line-height: 1.6; color: #3E574D">{{t.w3d}}</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px">
+<p style="margin: 0; font-size: 1.125rem; color: #3E574D">{{t.closing}}</p>
+<p style="margin: 0; font-family: 'Baloo Bhaijaan 2', 'Nunito', sans-serif; font-weight: 600; font-size: 1.6rem; color: #1F3A32">[YOUR NAME]</p>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"recipient":{"editor":"text","default":"Kelebek Zehra"},"accent":{"editor":"color","default":"#C4593B","options":["#C4593B","#3D7A63","#5B6FB5","#A2577E"]},"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: "en" };
+  }
+  renderVals() {
+    var copy = {
+      en: {
+        brand: "Get well soon",
+        langLabel: "Language",
+        eyebrow: "Thinking of you",
+        title: "Get well soon,",
+        body: "I hope every day brings you a little more strength, a little less pain, and plenty of rest. Take all the time you need. I am here for you.",
+        w1: "Rest well",
+        w1d: "Let your body heal at its own pace.",
+        w2: "Stay warm",
+        w2d: "Warm tea, a soft blanket and good company.",
+        w3: "Come back stronger",
+        w3d: "We are all cheering for you.",
+        closing: "With love,"
+      },
+      fr: {
+        brand: "Prompt rétablissement",
+        langLabel: "Langue",
+        eyebrow: "Je pense à toi",
+        title: "Prompt rétablissement,",
+        body: "J'espère que chaque jour t'apporte un peu plus de force, un peu moins de douleur et beaucoup de repos. Prends tout le temps qu'il te faut. Je suis là pour toi, et j'ai hâte de te revoir sourire.",
+        w1: "Repose-toi bien",
+        w1d: "Laisse ton corps guérir à son rythme.",
+        w2: "Reste au chaud",
+        w2d: "Un bon thé, une couverture douce et de bonnes personnes autour de toi.",
+        w3: "Reviens plus forte",
+        w3d: "Nous sommes tous avec toi.",
+        closing: "Avec toute mon affection,"
+      },
+      ar: {
+        brand: "الشفاء العاجل",
+        langLabel: "اللغة",
+        eyebrow: "لا بأس، طهور إن شاء الله",
+        title: "أتمنى لكِ الشفاء العاجل،",
+        body: "أتمنى أن يحمل لكِ كل يوم مزيدًا من القوة، وألمًا أقل، وراحة كبيرة. خذي كل الوقت الذي تحتاجينه. أنا هنا من أجلكِ، ولا أطيق الانتظار لأراكِ مبتسمةً من جديد.",
+        w1: "ارتاحي جيدًا",
+        w1d: "دعي جسدكِ يتعافى على مهله.",
+        w2: "ابقي دافئة",
+        w2d: "شاي دافئ، وغطاء ناعم، وصحبة طيبة.",
+        w3: "عودي أقوى",
+        w3d: "كلنا معكِ وندعو لكِ.",
+        closing: "مع خالص المحبة،"
+      }
+    };
+    var self = this;
+    var lang = this.state.lang;
+    var options = [
+      { code: "en", label: "English" },
+      { code: "fr", label: "Français" },
+      { code: "ar", label: "العربية" }
+    ];
+    var langs = options.map(function (o) {
+      return {
+        code: o.code,
+        label: o.label,
+        selected: o.code === lang,
+        notSelected: o.code !== lang,
+        pick: function () { self.setState({ lang: o.code }); }
+      };
+    });
+    return {
+      lang: lang,
+      dir: lang === "ar" ? "rtl" : "ltr",
+      t: copy[lang],
+      langs: langs,
+      recipient: this.props.recipient ?? "Kelebek Zehra",
+      accent: this.props.accent ?? "#C4593B"
+    };
+  }
+}
+</script>
+</body>
+</html>
